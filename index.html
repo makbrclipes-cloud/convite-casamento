@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <title>Convite — José Vitor & Geovana</title>
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Montserrat:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --green: #2f5e46;
+            --glass: rgba(255, 255, 255, 0.88);
+        }
+        * { box-sizing: border-box; }
+        html, body { height: 100%; margin: 0; padding: 0; background: #000; font-family: 'Montserrat', sans-serif; overflow: hidden; }
+
+        /* FUNDO */
+        .bg { 
+            position: fixed; inset: 0; 
+            background: url('fundo.jpg') center/cover no-repeat; 
+            z-index: 0; 
+        }
+        .bg::after { 
+            content: ""; position: absolute; inset: 0; 
+            background: radial-gradient(circle, rgba(0,0,0,0) 0%, rgba(0,0,0,0.2) 100%); 
+        }
+
+        /* CAPA INICIAL */
+        #cover {
+            position: fixed; inset: 0; z-index: 100;
+            display: flex; align-items: center; justify-content: center; flex-direction: column;
+            background: rgba(255, 255, 255, 0.65); backdrop-filter: blur(8px);
+            transition: transform 0.8s cubic-bezier(0.77, 0, 0.175, 1), opacity 0.5s;
+            text-align: center; padding: 20px;
+        }
+        .cover-names { 
+            font-family: 'Great Vibes', cursive; font-size: 52px; color: var(--green); 
+            text-shadow: 0 4px 12px rgba(0,0,0,0.25); margin: 0; 
+        }
+        .pearl-btn {
+            margin-top: 25px; width: 120px; height: 120px; border-radius: 50%;
+            border: none; background: transparent; cursor: pointer;
+            animation: pulse 2s infinite; filter: drop-shadow(0 10px 20px rgba(0,0,0,0.3));
+        }
+        .pearl-btn img { width: 100%; height: 100%; object-fit: contain; }
+        
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+
+        /* CONTEÚDO ABERTO */
+        body.open #cover { transform: translateY(-110%); opacity: 0; pointer-events: none; }
+        .main-content {
+            position: relative; z-index: 10; height: 100vh;
+            display: flex; flex-direction: column; align-items: center; justify-content: center;
+            opacity: 0; transition: opacity 1s ease 0.6s; padding: 20px;
+        }
+        body.open .main-content { opacity: 1; }
+
+        .card {
+            width: 100%; max-width: 360px; background: var(--glass);
+            padding: 30px 20px; border-radius: 25px; text-align: center;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+        }
+        .phrase-top { font-size: 11px; color: #444; line-height: 1.6; margin-bottom: 15px; }
+        .names-inner { font-family: 'Great Vibes', cursive; font-size: 44px; color: var(--green); margin: 10px 0; }
+        .date-info { font-weight: 600; letter-spacing: 2px; font-size: 14px; margin: 15px 0 5px; color: #333; }
+        .phrase-bottom { font-style: italic; font-size: 12px; color: #555; margin-top: 20px; line-height: 1.5; }
+
+        /* BOTÕES FLUTUANTES */
+        .action-bar {
+            position: fixed; bottom: 30px; left: 50%; transform: translateX(-50%);
+            z-index: 50; display: flex; gap: 12px; 
+            background: rgba(255,255,255,0.9); padding: 8px 15px; border-radius: 50px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+        .btn {
+            display: flex; align-items: center; gap: 8px; padding: 12px 18px;
+            border-radius: 30px; border: none; font-weight: 700; font-size: 13px;
+            cursor: pointer; transition: 0.3s;
+        }
+        .btn-primary { background: var(--green); color: #fff; }
+        .btn-outline { background: #fff; color: var(--green); border: 1px solid var(--green); }
+        .icon-img { width: 18px; height: 18px; }
+
+        /* MODAL */
+        .modal {
+            position: fixed; inset: 0; background: rgba(0,0,0,0.75);
+            display: none; align-items: center; justify-content: center; z-index: 200; padding: 20px;
+        }
+        .modal-box { background: #fff; width: 100%; max-width: 320px; padding: 25px; border-radius: 20px; text-align: center; }
+        .modal-btn {
+            display: block; width: 100%; padding: 15px; margin: 10px 0;
+            background: var(--green); color: #fff; text-decoration: none;
+            border-radius: 12px; font-weight: 700; font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="bg"></div>
+
+    <!-- CAPA -->
+    <div id="cover">
+        <h1 class="cover-names">José Vitor &amp; Geovana</h1>
+        <p style="letter-spacing: 5px; color: #777; font-size: 12px; margin-top: 10px;">CONVITE</p>
+        <button class="pearl-btn" onclick="document.body.classList.add('open')">
+            <img src="perola.png" alt="Abrir">
+        </button>
+        <p style="font-size: 11px; font-weight: 600; color: var(--green); margin-top: 20px;">CLIQUE PARA ABRIR</p>
+    </div>
+
+    <!-- CONTEÚDO -->
+    <main class="main-content">
+        <div class="card">
+            <p class="phrase-top">
+                Com a bênção de Deus e ao lado de nossas famílias, <br>
+                convidamos você para celebrar o início da nossa história.
+            </p>
+            
+            <h2 class="names-inner">José Vitor &amp; Geovana</h2>
+            
+            <p class="date-info">16 DE AGOSTO DE 2026</p>
+            <p style="font-size: 13px; color: #666;">DOMINGO ÀS 09:00H</p>
+            
+            <p class="phrase-bottom">
+                "Assim, eles já não são dois, mas sim uma só carne. Portanto, o que Deus uniu, ninguém separe." <br>
+                <strong>Mateus 19:6</strong>
+            </p>
+        </div>
+    </main>
+
+    <!-- BARRA DE AÇÕES -->
+    <div class="action-bar">
+        <button class="btn btn-primary" onclick="confirmar()">
+            <img src="icon_whatsapp.png" class="icon-img"> Confirmar
+        </button>
+        <button class="btn btn-outline" onclick="document.getElementById('modalLoc').style.display='flex'">
+            <img src="icon_map.png" class="icon-img"> Localização
+        </button>
+    </div>
+
+    <!-- MODAL LOCALIZAÇÃO -->
+    <div id="modalLoc" class="modal" onclick="this.style.display='none'">
+        <div class="modal-box" onclick="event.stopPropagation()">
+            <h3 style="color: var(--green); margin-top: 0;">Onde será?</h3>
+            <a href="https://maps.app.goo.gl/7iZshPVKprzX5xwV8" target="_blank" class="modal-btn">CERIMÔNIA NA IGREJA</a>
+            <a href="https://maps.app.goo.gl/kRXvmnmoi4QeJfjw6" target="_blank" class="modal-btn">RECEPÇÃO: APÓS A CERIMÔNIA</a>
+            <p style="color: #999; font-size: 12px; margin-top: 15px; cursor: pointer;" onclick="document.getElementById('modalLoc').style.display='none'">Fechar</p>
+        </div>
+    </div>
+
+    <script>
+        function confirmar() {
+            const tel = "5568999745143";
+            const msg = encodeURIComponent("Olá! Gostaria de confirmar minha presença no casamento de José Vitor & Geovana.");
+            window.open(`https://wa.me/${tel}?text=${msg}`, '_blank');
+        }
+    </script>
+</body>
+</html>
